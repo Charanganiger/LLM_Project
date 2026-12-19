@@ -6,9 +6,9 @@ st.caption("launched by charan")
 st.caption("This application generates Questions and answers for interviews")
 role = st.selectbox("Job role",["Python Developer","ML Developer","Data Analyst","Software Engineer","DevOps Engineer","Network Engineer"])
 difficulty = st.selectbox("Difficulty",["beginner","intermediate","Advancer"])
-model = st.selectbox("model",["qwen/qwen3.8-27b","openai/gpt-oss-20b"])
+mymodel = st.selectbox("model",["qwen/qwen3.8-27b","openai/gpt-oss-20b"])
 key = st.secrets['GROQ_API_KEY']
-prompt = "Give 5 Frequently asked Interview Question with Answers for the job role + role + "with" + "difficulty level"
+prompt = "Give 5 Frequently asked Interview Question with Answers for the job role + role + "with" + difficulty + "difficulty level"
 client = Groq(api_key = key)
 response = client.chat.completions.create(
 model = mymodel,
